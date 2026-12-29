@@ -133,6 +133,62 @@
     .bottom-bar a{flex:1; text-align:center; color:var(--cream-on-brown); text-decoration:none; font-weight:800; padding:12px 6px; border-radius:999px; min-height:44px}
     .bottom-bar a.mid{background:var(--tan); color:#2b1b0d}
   }
+
+  /* Cart */
+  [hidden]{display:none!important}
+  .cart-btn{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:999px; border:2px solid var(--brown); background:var(--brown); color:var(--cream-on-brown); font:inherit; font-weight:800; cursor:pointer; white-space:nowrap}
+  .cart-count{display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 6px; border-radius:999px; background:var(--tan); color:#2b1b0d; font-size:.85rem; font-weight:800}
+  @media (max-width:640px){
+    .brand{font-size:.95rem}
+    .nav-links .nav-cta{display:none}
+    .cart-btn{padding:8px 14px}
+  }
+  .menu-cat li{align-items:center}
+  .item-name{padding-right:4px}
+  .item-actions{display:inline-flex; align-items:center; gap:12px; flex-shrink:0}
+  .add-btn{min-height:40px; padding:8px 16px; border-radius:999px; border:2px solid var(--brown); background:transparent; color:var(--ink); font:inherit; font-weight:800; font-size:.92rem; cursor:pointer; white-space:nowrap; transition:background .15s ease, color .15s ease}
+  .add-btn:hover{background:var(--brown); color:var(--cream-on-brown)}
+  .add-btn.added{background:var(--brown); color:var(--cream-on-brown)}
+  .add-btn:active{transform:scale(.97)}
+  button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--tan); outline-offset:2px}
+
+  .cart-overlay{position:fixed; inset:0; z-index:70; background:rgba(43,27,13,.55); opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s}
+  .cart-overlay.open{opacity:1; visibility:visible}
+  .cart-drawer{position:fixed; top:0; right:0; z-index:80; width:min(420px,100vw); height:100dvh; background:var(--bg); color:var(--ink); box-shadow:var(--shadow); transform:translateX(105%); visibility:hidden; transition:transform .28s ease, visibility .28s; display:flex; flex-direction:column}
+  .cart-drawer.open{transform:translateX(0); visibility:visible}
+  body.cart-open{overflow:hidden}
+  .cart-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px 14px; border-bottom:1px solid var(--line)}
+  .cart-head h2{font-size:1.3rem; text-transform:uppercase}
+  .cart-close{width:44px; height:44px; border-radius:50%; border:2px solid var(--brown); background:transparent; color:var(--ink); font:inherit; font-size:1.15rem; font-weight:800; cursor:pointer; flex-shrink:0}
+  .cart-close:hover{background:var(--tan-soft)}
+  .cart-body{flex:1; overflow-y:auto; padding:8px 20px 16px}
+  .cart-empty{text-align:center; padding:44px 8px}
+  .cart-empty p{color:var(--muted); margin:0 0 20px; font-size:1.02rem}
+  .cart-items{list-style:none; margin:0; padding:0}
+  .cart-item{padding:14px 0; border-bottom:1px solid var(--line)}
+  .cart-item-top{display:flex; justify-content:space-between; gap:14px; align-items:baseline}
+  .cart-item-name{font-weight:700}
+  .cart-item-line{font-weight:800; white-space:nowrap}
+  .cart-item-controls{display:flex; align-items:center; gap:10px; margin-top:10px}
+  .qty-btn{width:40px; height:40px; border-radius:50%; border:2px solid var(--brown); background:transparent; color:var(--ink); font:inherit; font-size:1.1rem; font-weight:800; cursor:pointer; display:grid; place-items:center}
+  .qty-btn:hover{background:var(--tan-soft)}
+  .qty-num{min-width:28px; text-align:center; font-weight:800; font-size:1.02rem}
+  .cart-remove{margin-left:auto; min-height:40px; padding:8px 6px; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}
+  .cart-remove:hover{color:var(--ink)}
+  .cart-clear{display:block; margin:16px auto 0; min-height:40px; padding:8px 10px; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}
+  .cart-foot{border-top:1px solid var(--line); background:var(--card); padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .reg-label{display:block; font-weight:800; margin-bottom:8px}
+  .reg-input{width:100%; min-height:52px; padding:10px 14px; border:2px solid var(--brown); border-radius:12px; background:var(--tan-soft); color:var(--ink); font:inherit; font-size:1.15rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; text-align:center}
+  .reg-input::placeholder{color:var(--muted); letter-spacing:.1em; font-weight:600}
+  .reg-hint{color:var(--muted); font-size:.9rem; margin:8px 0 0}
+  .cart-total-row{display:flex; justify-content:space-between; align-items:baseline; margin:16px 0 12px; font-size:1.08rem}
+  .cart-total-row strong{font-size:1.35rem}
+  .checkout-btn{width:100%; min-height:54px; padding:14px 20px; border-radius:999px; border:2px solid var(--line); background:var(--bg2); color:var(--muted); font:inherit; font-weight:800; font-size:1.05rem; cursor:not-allowed}
+  .checkout-note{color:var(--muted); font-size:.92rem; text-align:center; margin:10px 0 0}
+  .bottom-bar button{flex:1; text-align:center; color:var(--cream-on-brown); background:transparent; border:0; font:inherit; font-weight:800; padding:12px 4px; border-radius:999px; min-height:44px; cursor:pointer; white-space:nowrap}
+  .bottom-bar button.mid{background:var(--tan); color:#2b1b0d}
+  @media (max-width:759px){ .bottom-bar a{padding:12px 4px; white-space:nowrap} }
+
   .toast{position:fixed; left:50%; transform:translate(-50%,20px); bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 92px); z-index:60; background:var(--brown); color:var(--cream-on-brown); font-weight:700; padding:12px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; max-width:90vw; text-align:center}
   .toast.show{opacity:1; transform:translate(-50%,0)}
 </style>
@@ -148,6 +204,7 @@
       <a href="#find">Find us</a>
       <a class="nav-cta" href="https://www.instagram.com/sweetstreet_mcr/" target="_blank" rel="noopener">Instagram</a>
     </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Open cart">Cart <span class="cart-count" id="navCartCount" hidden>0</span></button>
   </div>
 </header>
 
@@ -203,7 +260,7 @@
   <section id="menu" aria-labelledby="menu-h">
     <div class="sec-head">
       <h2 id="menu-h">Full menu</h2>
-      <p>Everything on the cabin board, with prices. Tap a filter to jump to what you fancy.</p>
+      <p>Everything on the cabin board, with prices. Tap <strong>+ Add</strong> to build your order, then check your cart.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter menu">
       <button class="filter" type="button" data-filter="all" aria-pressed="true">Everything</button>
@@ -216,94 +273,99 @@
       <div class="menu-cat" data-group="hot">
         <h3>Waffles</h3>
         <ul>
-          <li><span>Strawberry Chocolate</span><span class="price">£9.50</span></li>
-          <li><span>Biscoff</span><span class="price">£9.00</span></li>
-          <li><span>Ferrero Nutella</span><span class="price">£10.50</span></li>
-          <li><span>Pistachio Kunafa</span><span class="price">£10.50</span></li>
+          <li><span class="item-name">Strawberry Chocolate</span><span class="item-actions"><span class="price">£9.50</span><button class="add-btn" type="button" data-add data-name="Strawberry Chocolate Waffle" data-price-pence="950" aria-label="Add Strawberry Chocolate Waffle to cart, £9.50">+ Add</button></span></li>
+          <li><span class="item-name">Biscoff</span><span class="item-actions"><span class="price">£9.00</span><button class="add-btn" type="button" data-add data-name="Biscoff Waffle" data-price-pence="900" aria-label="Add Biscoff Waffle to cart, £9.00">+ Add</button></span></li>
+          <li><span class="item-name">Ferrero Nutella</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Ferrero Nutella Waffle" data-price-pence="1050" aria-label="Add Ferrero Nutella Waffle to cart, £10.50">+ Add</button></span></li>
+          <li><span class="item-name">Pistachio Kunafa</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Pistachio Kunafa Waffle" data-price-pence="1050" aria-label="Add Pistachio Kunafa Waffle to cart, £10.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="cakes">
         <h3>The OG&rsquo;s</h3>
         <ul>
-          <li><span>Cornflake Tart</span><span class="price">£5.50</span></li>
-          <li><span>Sprinkle Cake</span><span class="price">£5.50</span></li>
-          <li><span>Brownie</span><span class="price">£5.00</span></li>
-          <li><span>Chocolate Fudge Cake</span><span class="price">£6.50</span></li>
-          <li><span>Jam Roly Poly</span><span class="price">£5.50</span></li>
+          <li><span class="item-name">Cornflake Tart</span><span class="item-actions"><span class="price">£5.50</span><button class="add-btn" type="button" data-add data-name="Cornflake Tart" data-price-pence="550" aria-label="Add Cornflake Tart to cart, £5.50">+ Add</button></span></li>
+          <li><span class="item-name">Sprinkle Cake</span><span class="item-actions"><span class="price">£5.50</span><button class="add-btn" type="button" data-add data-name="Sprinkle Cake" data-price-pence="550" aria-label="Add Sprinkle Cake to cart, £5.50">+ Add</button></span></li>
+          <li><span class="item-name">Brownie</span><span class="item-actions"><span class="price">£5.00</span><button class="add-btn" type="button" data-add data-name="Brownie" data-price-pence="500" aria-label="Add Brownie to cart, £5.00">+ Add</button></span></li>
+          <li><span class="item-name">Chocolate Fudge Cake</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Chocolate Fudge Cake" data-price-pence="650" aria-label="Add Chocolate Fudge Cake to cart, £6.50">+ Add</button></span></li>
+          <li><span class="item-name">Jam Roly Poly</span><span class="item-actions"><span class="price">£5.50</span><button class="add-btn" type="button" data-add data-name="Jam Roly Poly" data-price-pence="550" aria-label="Add Jam Roly Poly to cart, £5.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="hot">
         <h3>Cookie Dough</h3>
         <ul>
-          <li><span>Milk Chocolate</span><span class="price">£8.50</span></li>
-          <li><span>Biscoff</span><span class="price">£9.00</span></li>
-          <li><span>Ferrero Nutella</span><span class="price">£9.50</span></li>
+          <li><span class="item-name">Milk Chocolate</span><span class="item-actions"><span class="price">£8.50</span><button class="add-btn" type="button" data-add data-name="Milk Chocolate Cookie Dough" data-price-pence="850" aria-label="Add Milk Chocolate Cookie Dough to cart, £8.50">+ Add</button></span></li>
+          <li><span class="item-name">Biscoff</span><span class="item-actions"><span class="price">£9.00</span><button class="add-btn" type="button" data-add data-name="Biscoff Cookie Dough" data-price-pence="900" aria-label="Add Biscoff Cookie Dough to cart, £9.00">+ Add</button></span></li>
+          <li><span class="item-name">Ferrero Nutella</span><span class="item-actions"><span class="price">£9.50</span><button class="add-btn" type="button" data-add data-name="Ferrero Nutella Cookie Dough" data-price-pence="950" aria-label="Add Ferrero Nutella Cookie Dough to cart, £9.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="drinks">
         <h3>Milkshakes 16oz</h3>
         <ul>
-          <li><span>Oreo / Biscoff</span><span class="price">£6.50</span></li>
-          <li><span>Kinder / Ferrero</span><span class="price">£7.00</span></li>
+          <li><span class="item-name">Oreo</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Oreo Milkshake 16oz" data-price-pence="650" aria-label="Add Oreo Milkshake 16oz to cart, £6.50">+ Add</button></span></li>
+          <li><span class="item-name">Biscoff</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Biscoff Milkshake 16oz" data-price-pence="650" aria-label="Add Biscoff Milkshake 16oz to cart, £6.50">+ Add</button></span></li>
+          <li><span class="item-name">Kinder</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Kinder Milkshake 16oz" data-price-pence="700" aria-label="Add Kinder Milkshake 16oz to cart, £7.00">+ Add</button></span></li>
+          <li><span class="item-name">Ferrero</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Ferrero Milkshake 16oz" data-price-pence="700" aria-label="Add Ferrero Milkshake 16oz to cart, £7.00">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="cakes">
         <h3>Milkcakes</h3>
         <ul>
-          <li><span>Biscoff</span><span class="price">£7.00</span></li>
-          <li><span>Oreo</span><span class="price">£7.00</span></li>
-          <li><span>Pistachio</span><span class="price">£7.50</span></li>
+          <li><span class="item-name">Biscoff</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Biscoff Milkcake" data-price-pence="700" aria-label="Add Biscoff Milkcake to cart, £7.00">+ Add</button></span></li>
+          <li><span class="item-name">Oreo</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Oreo Milkcake" data-price-pence="700" aria-label="Add Oreo Milkcake to cart, £7.00">+ Add</button></span></li>
+          <li><span class="item-name">Pistachio</span><span class="item-actions"><span class="price">£7.50</span><button class="add-btn" type="button" data-add data-name="Pistachio Milkcake" data-price-pence="750" aria-label="Add Pistachio Milkcake to cart, £7.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="drinks">
         <h3>Frozen Fruit Smoothies 16oz</h3>
         <ul>
-          <li><span>Mango Passion Fruit</span><span class="price">£6.50</span></li>
-          <li><span>Strawberry Banana</span><span class="price">£6.50</span></li>
-          <li><span>Mixed Berry</span><span class="price">£6.50</span></li>
+          <li><span class="item-name">Mango Passion Fruit</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Mango Passion Fruit Smoothie 16oz" data-price-pence="650" aria-label="Add Mango Passion Fruit Smoothie 16oz to cart, £6.50">+ Add</button></span></li>
+          <li><span class="item-name">Strawberry Banana</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Strawberry Banana Smoothie 16oz" data-price-pence="650" aria-label="Add Strawberry Banana Smoothie 16oz to cart, £6.50">+ Add</button></span></li>
+          <li><span class="item-name">Mixed Berry</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Mixed Berry Smoothie 16oz" data-price-pence="650" aria-label="Add Mixed Berry Smoothie 16oz to cart, £6.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="cakes">
         <h3>Viral / Trending</h3>
         <ul>
-          <li><span>Mini Egg Crunch Cake</span><span class="price">£10.50</span></li>
-          <li><span>Matilda Cake OG</span><span class="price">£8.50</span></li>
-          <li><span>Bueno Crunch Cake</span><span class="price">£10.50</span></li>
-          <li><span>Pistachio Kunafa Strawberry Cup</span><span class="price">£10.50</span></li>
+          <li><span class="item-name">Mini Egg Crunch Cake</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Mini Egg Crunch Cake" data-price-pence="1050" aria-label="Add Mini Egg Crunch Cake to cart, £10.50">+ Add</button></span></li>
+          <li><span class="item-name">Matilda Cake OG</span><span class="item-actions"><span class="price">£8.50</span><button class="add-btn" type="button" data-add data-name="Matilda Cake OG" data-price-pence="850" aria-label="Add Matilda Cake OG to cart, £8.50">+ Add</button></span></li>
+          <li><span class="item-name">Bueno Crunch Cake</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Bueno Crunch Cake" data-price-pence="1050" aria-label="Add Bueno Crunch Cake to cart, £10.50">+ Add</button></span></li>
+          <li><span class="item-name">Pistachio Kunafa Strawberry Cup</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Pistachio Kunafa Strawberry Cup" data-price-pence="1050" aria-label="Add Pistachio Kunafa Strawberry Cup to cart, £10.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="drinks">
         <h3>Mojitos 16oz</h3>
         <ul>
-          <li><span>Mint / Strawberry / Passion Fruit</span><span class="price">£5.00</span></li>
-          <li><span>Red Bull Mojito</span><span class="price">£5.50</span></li>
-          <li><span>Cans</span><span class="price">£2.00</span></li>
+          <li><span class="item-name">Mint</span><span class="item-actions"><span class="price">£5.00</span><button class="add-btn" type="button" data-add data-name="Mint Mojito 16oz" data-price-pence="500" aria-label="Add Mint Mojito 16oz to cart, £5.00">+ Add</button></span></li>
+          <li><span class="item-name">Strawberry</span><span class="item-actions"><span class="price">£5.00</span><button class="add-btn" type="button" data-add data-name="Strawberry Mojito 16oz" data-price-pence="500" aria-label="Add Strawberry Mojito 16oz to cart, £5.00">+ Add</button></span></li>
+          <li><span class="item-name">Passion Fruit</span><span class="item-actions"><span class="price">£5.00</span><button class="add-btn" type="button" data-add data-name="Passion Fruit Mojito 16oz" data-price-pence="500" aria-label="Add Passion Fruit Mojito 16oz to cart, £5.00">+ Add</button></span></li>
+          <li><span class="item-name">Red Bull Mojito</span><span class="item-actions"><span class="price">£5.50</span><button class="add-btn" type="button" data-add data-name="Red Bull Mojito 16oz" data-price-pence="550" aria-label="Add Red Bull Mojito 16oz to cart, £5.50">+ Add</button></span></li>
+          <li><span class="item-name">Cans</span><span class="item-actions"><span class="price">£2.00</span><button class="add-btn" type="button" data-add data-name="Can" data-price-pence="200" aria-label="Add Can to cart, £2.00">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="drinks">
         <h3>Hot Drinks</h3>
         <ul>
-          <li><span>Karak Chai</span><span class="price">£3.00</span></li>
-          <li><span>Kashmiri Pink Tea</span><span class="price">£3.50</span></li>
-          <li><span>Hot Chocolate</span><span class="price">£3.50</span></li>
-          <li><span>Mint Tea / English Tea</span><span class="price">£3.00 / £2.50</span></li>
+          <li><span class="item-name">Karak Chai</span><span class="item-actions"><span class="price">£3.00</span><button class="add-btn" type="button" data-add data-name="Karak Chai" data-price-pence="300" aria-label="Add Karak Chai to cart, £3.00">+ Add</button></span></li>
+          <li><span class="item-name">Kashmiri Pink Tea</span><span class="item-actions"><span class="price">£3.50</span><button class="add-btn" type="button" data-add data-name="Kashmiri Pink Tea" data-price-pence="350" aria-label="Add Kashmiri Pink Tea to cart, £3.50">+ Add</button></span></li>
+          <li><span class="item-name">Hot Chocolate</span><span class="item-actions"><span class="price">£3.50</span><button class="add-btn" type="button" data-add data-name="Hot Chocolate" data-price-pence="350" aria-label="Add Hot Chocolate to cart, £3.50">+ Add</button></span></li>
+          <li><span class="item-name">Mint Tea</span><span class="item-actions"><span class="price">£3.00</span><button class="add-btn" type="button" data-add data-name="Mint Tea" data-price-pence="300" aria-label="Add Mint Tea to cart, £3.00">+ Add</button></span></li>
+          <li><span class="item-name">English Tea</span><span class="item-actions"><span class="price">£2.50</span><button class="add-btn" type="button" data-add data-name="English Tea" data-price-pence="250" aria-label="Add English Tea to cart, £2.50">+ Add</button></span></li>
         </ul>
       </div>
 
       <div class="menu-cat" data-group="hot cakes">
         <h3>Extras</h3>
         <ul>
-          <li><span>Custard</span><span class="price">£2.00</span></li>
-          <li><span>Gelato</span><span class="price">£2.50</span></li>
-          <li><span>Sauce</span><span class="price">£1.50</span></li>
+          <li><span class="item-name">Custard</span><span class="item-actions"><span class="price">£2.00</span><button class="add-btn" type="button" data-add data-name="Custard (extra)" data-price-pence="200" aria-label="Add Custard (extra) to cart, £2.00">+ Add</button></span></li>
+          <li><span class="item-name">Gelato</span><span class="item-actions"><span class="price">£2.50</span><button class="add-btn" type="button" data-add data-name="Gelato (extra)" data-price-pence="250" aria-label="Add Gelato (extra) to cart, £2.50">+ Add</button></span></li>
+          <li><span class="item-name">Sauce</span><span class="item-actions"><span class="price">£1.50</span><button class="add-btn" type="button" data-add data-name="Sauce (extra)" data-price-pence="150" aria-label="Add Sauce (extra) to cart, £1.50">+ Add</button></span></li>
         </ul>
       </div>
     </div>
@@ -312,24 +374,24 @@
 
   <section id="order" aria-labelledby="order-h">
     <div class="sec-head">
-      <h2 id="order-h">Order + pay online from your car</h2>
-      <p>No queueing in the cold. Park up at Worldwide Foods and order from the driver&rsquo;s seat.</p>
+      <h2 id="order-h">Order from your car</h2>
+      <p>No queueing in the cold. Park up at Worldwide Foods and build your order from the driver&rsquo;s seat. Online payment is coming soon &mdash; you can add to your cart and enter your reg now.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <h3>Scan the QR</h3>
-        <p>Scan the QR code on the cabin to open the ordering menu on your phone.</p>
+        <h3>Add to cart</h3>
+        <p>Scan the QR code on the cabin or open this page, then tap + Add on what you fancy.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <h3>Add your reg</h3>
-        <p>Pick your desserts, pay online and add your car registration so we can find you.</p>
+        <p>Open your cart and enter your car registration so we can find you in the car park.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h3>We bring it out</h3>
-        <p>Stay in the car — we&rsquo;ll bring your order straight to your window.</p>
+        <h3>Checkout opens soon</h3>
+        <p>Payment coming soon. Once it&rsquo;s live you&rsquo;ll pay online here and we&rsquo;ll bring your order straight to your window.</p>
       </div>
     </div>
   </section>
@@ -354,7 +416,7 @@
       <div class="panel">
         <h3>Good to know</h3>
         <p><strong>Allergens:</strong> ask staff before ordering — full allergen info is available at the cabin.</p>
-        <p><strong>Paying:</strong> order and pay online from your car, or pay at the cabin window.</p>
+        <p><strong>Paying:</strong> build your cart on this page now &mdash; online payment is coming soon. You can also pay at the cabin window.</p>
         <p><strong>Menu:</strong> subject to availability — viral items go fast.</p>
       </div>
     </div>
@@ -374,9 +436,34 @@
 
 <nav class="bottom-bar" aria-label="Quick links">
   <a href="#menu">Menu</a>
-  <a class="mid" href="#find">Find us</a>
+  <button class="mid" type="button" data-open-cart id="bottomCartBtn" aria-label="Open cart">Cart &middot; £0.00</button>
+  <a href="#find">Find us</a>
   <a href="https://www.instagram.com/sweetstreet_mcr/" target="_blank" rel="noopener">Instagram</a>
 </nav>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart-head">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="cart-close" type="button" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-empty" id="cartEmpty">
+      <p>Your cart is empty.<br />Add something tasty from the menu.</p>
+      <a class="btn btn-solid" href="#menu" id="browseMenuBtn">Browse the menu</a>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <button class="cart-clear" type="button" id="cartClear" hidden>Clear cart</button>
+  </div>
+  <div class="cart-foot">
+    <label class="reg-label" for="regInput">Car registration</label>
+    <input class="reg-input" id="regInput" type="text" placeholder="AB12 CDE" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+    <p class="reg-hint">So we can find your car when ordering opens.</p>
+    <div class="cart-total-row"><span>Total</span><strong id="cartTotal">£0.00</strong></div>
+    <button class="checkout-btn" type="button" disabled aria-disabled="true">Ordering opens soon</button>
+    <p class="checkout-note">Payment coming soon &mdash; build your order and add your reg now, checkout will open here once online payment is live. Ask staff about allergens.</p>
+  </div>
+</aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -397,7 +484,7 @@
     });
   });
 
-  // Copy buttons + toast
+  // Toast
   var toast = document.getElementById('toast');
   var toastTimer = null;
   function showToast(msg){
@@ -406,6 +493,8 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
   }
+
+  // Copy buttons
   document.querySelectorAll('[data-copy]').forEach(function(el){
     el.addEventListener('click', function(){
       var text = el.getAttribute('data-copy');
@@ -423,6 +512,165 @@
       }
     });
   });
+
+  // Cart (in-memory only; checkout opens once online payment is live)
+  var cart = {}; // name -> {name, pence, qty}
+  var order = []; // insertion order of names
+  var drawer = document.getElementById('cartDrawer');
+  var overlay = document.getElementById('cartOverlay');
+  var itemsEl = document.getElementById('cartItems');
+  var emptyEl = document.getElementById('cartEmpty');
+  var clearBtn = document.getElementById('cartClear');
+  var totalEl = document.getElementById('cartTotal');
+  var navCount = document.getElementById('navCartCount');
+  var bottomBtn = document.getElementById('bottomCartBtn');
+  var regInput = document.getElementById('regInput');
+  var lastOpener = null;
+
+  function money(pence){ return '\u00A3' + (pence / 100).toFixed(2); }
+  function cartCount(){
+    return order.reduce(function(sum, name){ return sum + cart[name].qty; }, 0);
+  }
+  function cartTotalPence(){
+    return order.reduce(function(sum, name){ return sum + cart[name].pence * cart[name].qty; }, 0);
+  }
+
+  function renderCart(){
+    var count = cartCount();
+    var total = cartTotalPence();
+    navCount.textContent = count;
+    navCount.hidden = count === 0;
+    bottomBtn.innerHTML = 'Cart \u00B7 ' + money(total);
+    bottomBtn.setAttribute('aria-label', 'Open cart, ' + count + (count === 1 ? ' item' : ' items') + ', total ' + money(total));
+    totalEl.textContent = money(total);
+    emptyEl.style.display = count === 0 ? '' : 'none';
+    clearBtn.hidden = count === 0;
+
+    itemsEl.innerHTML = '';
+    order.forEach(function(name){
+      var item = cart[name];
+      var li = document.createElement('li');
+      li.className = 'cart-item';
+
+      var top = document.createElement('div');
+      top.className = 'cart-item-top';
+      var nameEl = document.createElement('span');
+      nameEl.className = 'cart-item-name';
+      nameEl.textContent = item.name;
+      var lineEl = document.createElement('span');
+      lineEl.className = 'cart-item-line';
+      lineEl.textContent = money(item.pence * item.qty);
+      top.appendChild(nameEl);
+      top.appendChild(lineEl);
+
+      var controls = document.createElement('div');
+      controls.className = 'cart-item-controls';
+
+      var minus = document.createElement('button');
+      minus.type = 'button';
+      minus.className = 'qty-btn';
+      minus.textContent = '\u2212';
+      minus.setAttribute('aria-label', 'Remove one ' + item.name);
+      minus.addEventListener('click', function(){ changeQty(name, -1); });
+
+      var qty = document.createElement('span');
+      qty.className = 'qty-num';
+      qty.textContent = item.qty;
+      qty.setAttribute('aria-label', 'Quantity ' + item.qty);
+
+      var plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'qty-btn';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Add one more ' + item.name);
+      plus.addEventListener('click', function(){ changeQty(name, 1); });
+
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-remove';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + item.name + ' from cart');
+      remove.addEventListener('click', function(){ removeItem(name); });
+
+      controls.appendChild(minus);
+      controls.appendChild(qty);
+      controls.appendChild(plus);
+      controls.appendChild(remove);
+
+      li.appendChild(top);
+      li.appendChild(controls);
+      itemsEl.appendChild(li);
+    });
+  }
+
+  function addItem(name, pence){
+    if (!cart[name]){ cart[name] = { name: name, pence: pence, qty: 0 }; order.push(name); }
+    cart[name].qty += 1;
+    renderCart();
+  }
+  function changeQty(name, delta){
+    if (!cart[name]) return;
+    cart[name].qty += delta;
+    if (cart[name].qty <= 0) removeItem(name); else renderCart();
+  }
+  function removeItem(name){
+    delete cart[name];
+    order = order.filter(function(n){ return n !== name; });
+    renderCart();
+  }
+
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-name');
+      var pence = parseInt(btn.getAttribute('data-price-pence'), 10);
+      addItem(name, pence);
+      var original = btn.textContent;
+      btn.textContent = 'Added \u2713';
+      btn.classList.add('added');
+      setTimeout(function(){ btn.textContent = original; btn.classList.remove('added'); }, 900);
+      showToast('Added ' + name + ' \u00B7 ' + money(pence));
+    });
+  });
+
+  clearBtn.addEventListener('click', function(){
+    cart = {}; order = []; renderCart();
+    showToast('Cart cleared');
+  });
+
+  // Drawer open/close
+  function openCart(opener){
+    lastOpener = opener || null;
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('cart-open');
+    document.getElementById('cartClose').focus();
+  }
+  function closeCart(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cart-open');
+    if (lastOpener) lastOpener.focus();
+  }
+  document.querySelectorAll('[data-open-cart]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openCart(btn); });
+  });
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+  document.getElementById('browseMenuBtn').addEventListener('click', closeCart);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeCart();
+  });
+
+  // Reg plate: keep it plate-style uppercase
+  regInput.addEventListener('input', function(){
+    var start = regInput.selectionStart;
+    regInput.value = regInput.value.toUpperCase().replace(/[^A-Z0-9 ]/g, '');
+    try { regInput.setSelectionRange(start, start); } catch(e){}
+  });
+
+  renderCart();
 })();
 </script>
 </body>
