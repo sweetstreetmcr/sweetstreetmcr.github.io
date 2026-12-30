@@ -101,18 +101,14 @@
   .fav-cakes .fav-num{color:#8a6234}
   .fav-drinks .fav-num{color:#f7ecdc}
   .fav-body h3{font-size:clamp(1.55rem,2.6vw,1.95rem); text-transform:uppercase; max-width:11ch}
-  .fav-body p{color:var(--fav-soft); margin:12px 0 18px; font-size:1rem; max-width:34ch}
-  .fav-list{list-style:none; margin:auto 0 0; padding:0; border-top:2px solid color-mix(in srgb, var(--fav-ink) 35%, transparent)}
-  .fav-list li{display:flex; align-items:center; justify-content:space-between; gap:12px;
-    padding:11px 0; border-bottom:1px dashed color-mix(in srgb, var(--fav-ink) 35%, transparent)}
-  .fav-list .item-name{font-weight:700}
-  .fav-list .price{font-weight:800; white-space:nowrap}
-  .fav .add-btn{border-color:var(--fav-ink); color:var(--fav-ink); min-height:38px; padding:7px 14px}
-  .fav .add-btn:hover, .fav .add-btn.added{background:var(--fav-ink); color:var(--fav-bg)}
-  .fav-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-top:18px}
-  .fav-price{font-family:"Archivo Black",sans-serif; font-size:1.35rem}
-  .fav-price span{font-family:"Archivo",sans-serif; color:var(--fav-soft); font-weight:600; font-size:.9rem}
-  .fav-included{font-weight:800; font-size:.88rem; text-transform:uppercase; letter-spacing:.04em;
+  .fav-body p{color:var(--fav-soft); margin:12px 0 0; font-size:1rem; max-width:34ch}
+  .fav-foot{margin-top:auto; padding-top:28px}
+  .fav-price{font-family:"Archivo Black",sans-serif; font-size:1.6rem; line-height:1.1}
+  .fav-price span{display:block; font-family:"Archivo",sans-serif; color:var(--fav-soft); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px}
+  .fav-cta{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin-top:18px; padding:12px 22px; border-radius:999px; border:2px solid var(--fav-ink); background:var(--fav-ink); color:var(--fav-bg); font-weight:800; text-decoration:none; transition:transform .15s ease, opacity .15s ease}
+  .fav-cta:hover{opacity:.88}
+  .fav-cta:active{transform:scale(.98)}
+  .fav-included{display:inline-block; margin-bottom:16px; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em;
     background:color-mix(in srgb, var(--fav-ink) 14%, transparent); border-radius:999px; padding:7px 12px}
 
   /* Menu */
@@ -259,23 +255,18 @@
   <section aria-labelledby="favs-h">
     <div class="sec-head">
       <h2 id="favs-h">The favourites</h2>
-      <p>The ones people drive across Cheetham Hill for.</p>
+      <p>The ones people drive across Cheetham Hill for — full list and prices in the menu below.</p>
     </div>
     <div class="favs">
       <article class="fav" data-ghost="WAFFLE">
         <div class="fav-body">
           <div class="fav-top"><span class="fav-tag">Fresh off the iron</span><span class="fav-num">01</span></div>
-          <h3>Pistachio Kunafa Waffle</h3>
-          <p>Loaded with pistachio kunafa and chocolate, straight off the iron while it&rsquo;s still crisp at the edges.</p>
-          <ul class="fav-list">
-            <li><span class="item-name">Pistachio Kunafa</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Pistachio Kunafa Waffle" data-price-pence="1050" aria-label="Add Pistachio Kunafa Waffle to cart, £10.50">+ Add</button></span></li>
-            <li><span class="item-name">Ferrero Nutella</span><span class="item-actions"><span class="price">£10.50</span><button class="add-btn" type="button" data-add data-name="Ferrero Nutella Waffle" data-price-pence="1050" aria-label="Add Ferrero Nutella Waffle to cart, £10.50">+ Add</button></span></li>
-            <li><span class="item-name">Strawberry Chocolate</span><span class="item-actions"><span class="price">£9.50</span><button class="add-btn" type="button" data-add data-name="Strawberry Chocolate Waffle" data-price-pence="950" aria-label="Add Strawberry Chocolate Waffle to cart, £9.50">+ Add</button></span></li>
-            <li><span class="item-name">Biscoff</span><span class="item-actions"><span class="price">£9.00</span><button class="add-btn" type="button" data-add data-name="Biscoff Waffle" data-price-pence="900" aria-label="Add Biscoff Waffle to cart, £9.00">+ Add</button></span></li>
-          </ul>
+          <h3>Waffles</h3>
+          <p>Pistachio Kunafa, Ferrero Nutella, Strawberry Chocolate and Biscoff — crisp at the edges, loaded on top.</p>
           <div class="fav-foot">
-            <div class="fav-price">£10.50 <span>· waffles from £9.00</span></div>
             <span class="fav-included">Gelato included</span>
+            <div class="fav-price"><span>From</span>£9.00</div>
+            <a class="fav-cta" href="#menu">See full menu &rarr;</a>
           </div>
         </div>
       </article>
@@ -283,16 +274,11 @@
         <div class="fav-body">
           <div class="fav-top"><span class="fav-tag">Warm &amp; loaded</span><span class="fav-num">02</span></div>
           <h3>Milkcakes &amp; Cookie Dough</h3>
-          <p>Soaked milkcakes in Biscoff, Oreo and Pistachio, plus cookie dough served warm from the skillet.</p>
-          <ul class="fav-list">
-            <li><span class="item-name">Pistachio Milkcake</span><span class="item-actions"><span class="price">£7.50</span><button class="add-btn" type="button" data-add data-name="Pistachio Milkcake" data-price-pence="750" aria-label="Add Pistachio Milkcake to cart, £7.50">+ Add</button></span></li>
-            <li><span class="item-name">Biscoff Milkcake</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Biscoff Milkcake" data-price-pence="700" aria-label="Add Biscoff Milkcake to cart, £7.00">+ Add</button></span></li>
-            <li><span class="item-name">Oreo Milkcake</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Oreo Milkcake" data-price-pence="700" aria-label="Add Oreo Milkcake to cart, £7.00">+ Add</button></span></li>
-            <li><span class="item-name">Ferrero Nutella Cookie Dough</span><span class="item-actions"><span class="price">£9.50</span><button class="add-btn" type="button" data-add data-name="Ferrero Nutella Cookie Dough" data-price-pence="950" aria-label="Add Ferrero Nutella Cookie Dough to cart, £9.50">+ Add</button></span></li>
-          </ul>
+          <p>Soaked milkcakes and cookie dough served warm from the skillet.</p>
           <div class="fav-foot">
-            <div class="fav-price">£7.50 <span>· cookie dough from £8.50</span></div>
             <span class="fav-included">Gelato with dough</span>
+            <div class="fav-price"><span>From</span>£7.00</div>
+            <a class="fav-cta" href="#menu">See full menu &rarr;</a>
           </div>
         </div>
       </article>
@@ -300,16 +286,11 @@
         <div class="fav-body">
           <div class="fav-top"><span class="fav-tag">16oz &amp; proper chai</span><span class="fav-num">03</span></div>
           <h3>Shakes &amp; Chai</h3>
-          <p>Thick 16oz shakes in Oreo, Biscoff, Kinder and Ferrero — or keep it classic with karak chai and Kashmiri pink tea.</p>
-          <ul class="fav-list">
-            <li><span class="item-name">Oreo Shake 16oz</span><span class="item-actions"><span class="price">£6.50</span><button class="add-btn" type="button" data-add data-name="Oreo Milkshake 16oz" data-price-pence="650" aria-label="Add Oreo Milkshake 16oz to cart, £6.50">+ Add</button></span></li>
-            <li><span class="item-name">Kinder Shake 16oz</span><span class="item-actions"><span class="price">£7.00</span><button class="add-btn" type="button" data-add data-name="Kinder Milkshake 16oz" data-price-pence="700" aria-label="Add Kinder Milkshake 16oz to cart, £7.00">+ Add</button></span></li>
-            <li><span class="item-name">Karak Chai</span><span class="item-actions"><span class="price">£3.00</span><button class="add-btn" type="button" data-add data-name="Karak Chai" data-price-pence="300" aria-label="Add Karak Chai to cart, £3.00">+ Add</button></span></li>
-            <li><span class="item-name">Kashmiri Pink Tea</span><span class="item-actions"><span class="price">£3.50</span><button class="add-btn" type="button" data-add data-name="Kashmiri Pink Tea" data-price-pence="350" aria-label="Add Kashmiri Pink Tea to cart, £3.50">+ Add</button></span></li>
-          </ul>
+          <p>Thick 16oz shakes, or keep it classic with karak chai and Kashmiri pink tea.</p>
           <div class="fav-foot">
-            <div class="fav-price">£3.00 <span>· shakes from £6.50</span></div>
             <span class="fav-included">Made to order</span>
+            <div class="fav-price"><span>From</span>£3.00</div>
+            <a class="fav-cta" href="#menu">See full menu &rarr;</a>
           </div>
         </div>
       </article>
